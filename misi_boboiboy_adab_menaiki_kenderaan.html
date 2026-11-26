@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISI BOBOIBOY: ADAB MENAIKI KENDERAAN</title>
+    <!-- Muat turun Tailwind CSS untuk susun atur responsif -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Muat turun Google Fonts (Fredoka & Nunito) untuk tulisan bulat, besar dan mesra kanak-kanak -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Tetapan Fon & Gaya Umum */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(circle at top, #1e3a8a 0%, #0f172a 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        h1, h2, h3, .font-title {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 0.02em;
+        }
+
+        /* Corak Latar Belakang Power Sphera */
+        .bg-power-grid {
+            background-image: 
+                radial-gradient(rgba(56, 189, 248, 0.15) 2px, transparent 2px),
+                radial-gradient(rgba(249, 115, 22, 0.12) 2px, transparent 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Gaya Butang 3D Kartun BoBoiBoy */
+        .btn-3d {
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+        }
+
+        .btn-orange {
+            background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+            box-shadow: 0 6px 0 #9a3412, 0 10px 20px rgba(234, 88, 12, 0.4);
+            border: 3px solid #fed7aa;
+        }
+        .btn-orange:hover:not(:disabled) {
+            background: linear-gradient(180deg, #fdba74 0%, #f97316 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #9a3412, 0 14px 24px rgba(234, 88, 12, 0.5);
+        }
+        .btn-orange:active:not(:disabled) {
+            box-shadow: 0 2px 0 #9a3412;
+        }
+
+        .btn-blue {
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+            box-shadow: 0 6px 0 #075985, 0 10px 20px rgba(2, 132, 199, 0.4);
+            border: 3px solid #bae6fd;
+        }
+        .btn-blue:hover:not(:disabled) {
+            background: linear-gradient(180deg, #7dd3fc 0%, #0ea5e9 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #075985, 0 14px 24px rgba(2, 132, 199, 0.5);
+        }
+        .btn-blue:active:not(:disabled) {
+            box-shadow: 0 2px 0 #075985;
+        }
+
+        /* Gaya Kad Pilihan Jawapan */
+        .option-btn {
+            background: #ffffff;
+            border: 3px solid #cbd5e1;
+            box-shadow: 0 5px 0 #94a3b8;
+            transition: all 0.2s ease;
+        }
+        .option-btn:hover:not(:disabled) {
+            border-color: #f97316;
+            background: #fff7ed;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #ea580c;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #ea580c;
+        }
+
+        /* Status Jawapan Betul & Salah */
+        .option-correct {
+            background: #dcfce7 !important;
+            border-color: #22c55e !important;
+            box-shadow: 0 5px 0 #15803d !important;
+            color: #14532d !important;
+        }
+        .option-wrong {
+            background: #fee2e2 !important;
+            border-color: #ef4444 !important;
+            box-shadow: 0 5px 0 #b91c1c !important;
+            color: #7f1d1d !important;
+        }
+        .option-dimmed {
+            opacity: 0.6;
+        }
+
+        /* Animasi Melantun & Terapung */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.6); }
+            50% { box-shadow: 0 0 30px rgba(249, 115, 22, 0.9); }
+        }
+        .jam-kuasa-ring {
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            70% { transform: scale(1.03); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        /* Bingkai Monitor Hologram Situasi */
+        .holo-frame {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border: 4px solid #38bdf8;
+            box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.3), 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-power-grid text-slate-800 flex flex-col items-center justify-between p-3 sm:p-5">
+
+    <!-- Bar Atas: Identiti Jam Kuasa & Kawalan Bunyi -->
+    <header class="w-full max-w-4xl flex items-center justify-between bg-slate-900/90 backdrop-blur-md border-2 border-orange-500/80 rounded-2xl px-4 py-2.5 shadow-lg mb-3">
+        <div class="flex items-center gap-3">
+            <!-- Ikon Jam Kuasa BoBoiBoy SVG -->
+            <div class="w-11 h-11 rounded-full bg-orange-500 border-2 border-yellow-300 flex items-center justify-center jam-kuasa-ring shrink-0">
+                <svg viewBox="0 0 60 60" class="w-8 h-8">
+                    <circle cx="30" cy="30" r="24" fill="#1e293b" stroke="#facc15" stroke-width="3"/>
+                    <polygon points="32,10 18,32 29,32 26,50 42,27 31,27" fill="#f97316" stroke="#fef08a" stroke-width="1.5"/>
+                </svg>
+            </div>
+            <div>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-sky-400 block">Pendidikan Islam Tahun 5</span>
+                <h1 class="text-white font-title text-base sm:text-xl leading-tight">MISI BOBOIBOY</h1>
+            </div>
+        </div>
+
+        <!-- Butang Kawalan Bunyi -->
+        <button id="soundToggleBtn" onclick="toggleSound()" class="flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white border-2 border-sky-400 rounded-xl px-3 py-2 text-sm font-bold transition cursor-pointer" title="Tukar Tetapan Bunyi">
+            <span id="soundIcon" class="text-lg">🔊</span>
+            <span id="soundLabel" class="hidden sm:inline">Bunyi: AKTIF</span>
+        </button>
+    </header>
+
+    <!-- Bekas Utama Permainan -->
+    <main class="w-full max-w-4xl flex-grow flex items-center justify-center my-auto">
+
+        <!-- ==================== 1. SKRIN UTAMA (TAKLIMAT MISI) ==================== -->
+        <section id="startScreen" class="w-full bg-white/95 backdrop-blur-md rounded-3xl border-4 border-orange-500 shadow-2xl p-5 sm:p-8 text-center animate-pop">
+            
+            <!-- Lencana Misi -->
+            <div class="inline-flex items-center gap-2 bg-sky-100 border-2 border-sky-400 text-sky-800 px-4 py-1.5 rounded-full font-extrabold text-sm sm:text-base mb-4">
+                <span>⚡</span> MISI KHAS TEMPUR-A • ADAB & AKHLAK ISLAMIAH <span>⚡</span>
+            </div>
+
+            <!-- Tajuk Utama Besar -->
+            <h1 class="font-title text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-red-500 to-amber-500 drop-shadow-sm mb-2">
+                MISI BOBOIBOY:<br>ADAB MENAIKI KENDERAAN
+            </h1>
+            <p class="text-slate-600 font-bold text-base sm:text-lg max-w-2xl mx-auto mb-5">
+                Bantu BoBoiBoy, Ochobot, Yaya, Ying, Gopal dan Fang mengamalkan adab serta doa menaiki kenderaan dengan betul!
+            </p>
+
+            <!-- Ilustrasi Utama: BoBoiBoy & Ochobot Memberi Taklimat Misi -->
+            <div class="w-full max-w-xl mx-auto rounded-2xl overflow-hidden holo-frame p-2 mb-6">
+                <svg viewBox="0 0 600 250" class="w-full h-auto rounded-xl">
+                    <!-- Latar Belakang Markas / Jalan Raya Ceria -->
+                    <defs>
+                        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#38bdf8"/>
+                            <stop offset="100%" stop-color="#bae6fd"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="600" height="250" fill="url(#skyGrad)"/>
+                    <!-- Awan -->
+                    <circle cx="90" cy="50" r="22" fill="#ffffff" opacity="0.85"/>
+                    <circle cx="115" cy="45" r="28" fill="#ffffff" opacity="0.85"/>
+                    <circle cx="140" cy="52" r="20" fill="#ffffff" opacity="0.85"/>
+                    <circle cx="480" cy="45" r="20" fill="#ffffff" opacity="0.85"/>
+                    <circle cx="505" cy="40" r="25" fill="#ffffff" opacity="0.85"/>
+                    
+                    <!-- Rumput & Jalan -->
+                    <rect x="0" y="185" width="600" height="65" fill="#22c55e"/>
+                    <rect x="0" y="205" width="600" height="45" fill="#475569"/>
+                    <line x1="20" y1="227" x2="90" y2="227" stroke="#facc15" stroke-width="5" stroke-dasharray="25,20"/>
+                    <line x1="150" y1="227" x2="250" y2="227" stroke="#facc15" stroke-width="5" stroke-dasharray="25,20"/>
+                    <line x1="350" y1="227" x2="450" y2="227" stroke="#facc15" stroke-width="5" stroke-dasharray="25,20"/>
+                    <line x1="490" y1="227" x2="580" y2="227" stroke="#facc15" stroke-width="5" stroke-dasharray="25,20"/>
+
+                    <!-- Watak BoBoiBoy (Kiri Tengah) -->
+                    <g transform="translate(175, 45)">
+                        <!-- Badan / Jaket Oren -->
+                        <path d="M35,115 L85,115 L95,175 L25,175 Z" fill="#f97316" stroke="#1e293b" stroke-width="3"/>
+                        <path d="M55,115 L65,115 L65,175 L55,175 Z" fill="#1e293b"/>
+                        <!-- Lengan Kanan Angkat Semangat -->
+                        <path d="M85,120 L118,92 L128,104 L92,135 Z" fill="#f97316" stroke="#1e293b" stroke-width="3"/>
+                        <!-- Jam Kuasa di Tangan -->
+                        <rect x="108" y="96" width="14" height="12" rx="3" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+                        <circle cx="123" cy="95" r="10" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5"/>
+                        <!-- Lengan Kiri -->
+                        <path d="M35,120 L15,155 L28,162 L44,132 Z" fill="#f97316" stroke="#1e293b" stroke-width="3"/>
+                        <circle cx="20" cy="160" r="9" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5"/>
+                        <!-- Kepala -->
+                        <circle cx="60" cy="78" r="36" fill="#fed7aa" stroke="#1e293b" stroke-width="3"/>
+                        <!-- Mata & Senyuman Ceria -->
+                        <ellipse cx="48" cy="80" rx="5" ry="7" fill="#1e293b"/>
+                        <circle cx="49" cy="78" r="2" fill="#ffffff"/>
+                        <ellipse cx="72" cy="80" rx="5" ry="7" fill="#1e293b"/>
+                        <circle cx="73" cy="78" r="2" fill="#ffffff"/>
+                        <path d="M48,94 Q60,106 72,94" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Topi Dino Oren BoBoiBoy -->
+                        <path d="M22,68 Q22,28 60,28 Q98,28 98,68 Z" fill="#ea580c" stroke="#1e293b" stroke-width="3"/>
+                        <!-- Visor Topi Ke Depan -->
+                        <path d="M24,66 Q60,56 96,66 L104,74 Q60,64 18,74 Z" fill="#1e293b"/>
+                        <!-- Tanduk Dino pada Topi -->
+                        <polygon points="36,34 26,18 46,28" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+                        <polygon points="84,34 94,18 74,28" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+                        <!-- Lambang Kilat di Topi -->
+                        <polygon points="62,36 53,50 61,50 58,61 69,46 61,46" fill="#facc15"/>
+                    </g>
+
+                    <!-- Watak Ochobot (Kanan Tengah - Terapung) -->
+                    <g transform="translate(345, 70)" class="animate-float">
+                        <!-- Aura Tenaga Biru -->
+                        <circle cx="50" cy="50" r="46" fill="#38bdf8" opacity="0.25"/>
+                        <!-- Telinga / Penstabil Sisi -->
+                        <rect x="2" y="36" width="12" height="28" rx="6" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+                        <rect x="86" y="36" width="12" height="28" rx="6" fill="#facc15" stroke="#1e293b" stroke-width="3"/>
+                        <!-- Badan Sfera -->
+                        <circle cx="50" cy="50" r="38" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
+                        <!-- Jalur Kuning Atas & Bawah -->
+                        <path d="M20,26 Q50,10 80,26" fill="none" stroke="#facc15" stroke-width="8"/>
+                        <path d="M22,76 Q50,90 78,76" fill="none" stroke="#facc15" stroke-width="7"/>
+                        <!-- Visor Muka Biru Gelap -->
+                        <rect x="22" y="34" width="56" height="30" rx="14" fill="#0f172a"/>
+                        <!-- Mata Digital Biru Bercahaya -->
+                        <circle cx="38" cy="49" r="7" fill="#38bdf8"/>
+                        <circle cx="40" cy="47" r="2.5" fill="#ffffff"/>
+                        <circle cx="62" cy="49" r="7" fill="#38bdf8"/>
+                        <circle cx="64" cy="47" r="2.5" fill="#ffffff"/>
+                        <!-- Tangan Robot Kecil -->
+                        <circle cx="14" cy="78" r="8" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+                        <circle cx="86" cy="78" r="8" fill="#facc15" stroke="#1e293b" stroke-width="2.5"/>
+                    </g>
+
+                    <!-- Buih Dialog Ochobot -->
+                    <g transform="translate(425, 22)">
+                        <rect x="0" y="0" width="155" height="44" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="3"/>
+                        <polygon points="10,44 25,44 5,58" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                        <text x="77" y="19" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#0369a1">JOM JAWAB 10 SOALAN</text>
+                        <text x="77" y="35" text-anchor="middle" font-family="Fredoka" font-size="13" font-weight="700" fill="#ea580c">& KUMPUL 100 MARKAH!</text>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Barisan Ikon Watak Geng BoBoiBoy -->
+            <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6 text-xs sm:text-sm font-extrabold">
+                <span class="bg-orange-100 text-orange-800 border-2 border-orange-300 px-3 py-1 rounded-full">⚡ BoBoiBoy</span>
+                <span class="bg-pink-100 text-pink-800 border-2 border-pink-300 px-3 py-1 rounded-full">🌸 Yaya</span>
+                <span class="bg-sky-100 text-sky-800 border-2 border-sky-300 px-3 py-1 rounded-full">⏱️ Ying</span>
+                <span class="bg-emerald-100 text-emerald-800 border-2 border-emerald-300 px-3 py-1 rounded-full">🍔 Gopal</span>
+                <span class="bg-purple-100 text-purple-800 border-2 border-purple-300 px-3 py-1 rounded-full">🦅 Fang</span>
+                <span class="bg-amber-100 text-amber-800 border-2 border-amber-300 px-3 py-1 rounded-full">🤖 Ochobot</span>
+            </div>
+
+            <!-- Butang MULA -->
+            <button onclick="startGame()" class="btn-3d btn-orange text-white font-title text-2xl sm:text-3xl px-10 py-4 rounded-2xl cursor-pointer inline-flex items-center gap-3">
+                <span>🚀</span> MULA MISI!
+            </button>
+        </section>
+
+        <!-- ==================== 2. SKRIN KUIZ (10 SOALAN) ==================== -->
+        <section id="quizScreen" class="hidden w-full bg-white/95 backdrop-blur-md rounded-3xl border-4 border-sky-500 shadow-2xl p-4 sm:p-6">
+            
+            <!-- Bahagian Atas Kuiz: Kemajuan & Skor -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 bg-slate-900 text-white px-4 py-1.5 rounded-xl border-2 border-orange-400">
+                    <span class="text-orange-400 font-extrabold">🎯</span>
+                    <span id="questionCounter" class="font-title text-lg sm:text-xl">Soalan 1/10</span>
+                </div>
+
+                <!-- Bar Kemajuan Beranimasi -->
+                <div class="flex-grow max-w-xs sm:max-w-sm bg-slate-200 h-5 rounded-full overflow-hidden border-2 border-slate-300 p-0.5">
+                    <div id="progressBar" class="bg-gradient-to-r from-orange-500 via-amber-400 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 10%;"></div>
+                </div>
+
+                <div class="flex items-center gap-2 bg-amber-100 text-amber-900 px-4 py-1.5 rounded-xl border-2 border-amber-400 font-extrabold">
+                    <span>⭐</span>
+                    <span id="scoreDisplay" class="font-title text-lg sm:text-xl">0 Markah</span>
+                </div>
+            </div>
+
+            <!-- Paparan Situasi Bergambar SVG & Soalan -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center mb-4">
+                <!-- Kotak Gambar Situasi (Kiri / Atas) -->
+                <div class="lg:col-span-6">
+                    <div class="holo-frame rounded-2xl p-2 relative overflow-hidden">
+                        <div class="absolute top-3 left-3 bg-slate-900/80 text-sky-300 text-xs font-extrabold px-2.5 py-1 rounded-lg border border-sky-400/60">
+                            📡 RAKAMAN SITUASI
+                        </div>
+                        <div id="sceneContainer" class="w-full aspect-[16/10] bg-sky-100 rounded-xl overflow-hidden flex items-center justify-center">
+                            <!-- Ilustrasi SVG Situasi Akan Dimuatkan Di Sini -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kotak Soalan & Pilihan Jawapan (Kanan / Bawah) -->
+                <div class="lg:col-span-6 flex flex-col justify-between">
+                    <!-- Kotak Teks Soalan -->
+                    <div class="bg-gradient-to-br from-sky-50 to-indigo-50 border-3 border-sky-300 rounded-2xl p-4 mb-3 shadow-sm">
+                        <span id="locationBadge" class="inline-block bg-sky-600 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-md mb-1.5 uppercase tracking-wide">
+                            Lokasi: Hadapan Rumah
+                        </span>
+                        <h2 id="questionText" class="font-title text-xl sm:text-2xl text-slate-900 leading-snug">
+                            Apakah yang sepatutnya dilakukan sebelum menaiki kenderaan?
+                        </h2>
+                    </div>
+
+                    <!-- 4 Pilihan Jawapan (A, B, C, D) -->
+                    <div id="optionsContainer" class="grid grid-cols-1 gap-2.5">
+                        <!-- Butang Pilihan A, B, C, D akan dijana oleh JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kotak Maklum Balas & Penerangan (Muncul selepas murid menjawab) -->
+            <div id="feedbackBox" class="hidden mt-3 rounded-2xl p-4 border-3 animate-pop">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <div id="feedbackAvatar" class="text-4xl shrink-0 bg-white w-14 h-14 rounded-2xl flex items-center justify-center border-2 shadow-sm">
+                            🤖
+                        </div>
+                        <div>
+                            <h3 id="feedbackTitle" class="font-title text-xl sm:text-2xl mb-1">
+                                TERBAIK! +10 MARKAH!
+                            </h3>
+                            <p id="feedbackExplanation" class="text-sm sm:text-base font-bold leading-relaxed">
+                                Penerangan ringkas adab di sini.
+                            </p>
+                        </div>
+                    </div>
+
+                    <button id="nextBtn" onclick="nextQuestion()" class="btn-3d btn-blue text-white font-title text-lg sm:text-xl px-6 py-3 rounded-xl shrink-0 w-full sm:w-auto cursor-pointer flex items-center justify-center gap-2">
+                        <span id="nextBtnText">SOALAN SETERUSNYA</span> <span>➡️</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================== 3. SKRIN KEPUTUSAN AKHIR ==================== -->
+        <section id="resultScreen" class="hidden w-full bg-white/95 backdrop-blur-md rounded-3xl border-4 border-amber-400 shadow-2xl p-6 sm:p-8 text-center animate-pop">
+            
+            <div class="inline-block bg-orange-100 border-2 border-orange-400 text-orange-800 font-extrabold px-4 py-1 rounded-full text-sm mb-3">
+                🏆 LAPORAN MISI SELESAI 🏆
+            </div>
+
+            <h2 id="rankTitle" class="font-title text-3xl sm:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-orange-600 to-amber-500 mb-2">
+                ADIWIRA BERADAB TERBAIK!
+            </h2>
+
+            <!-- Paparan Bintang -->
+            <div id="starsContainer" class="flex justify-center gap-2 text-4xl sm:text-5xl my-3">
+                <span>⭐</span><span>⭐</span><span>⭐</span>
+            </div>
+
+            <!-- Kad Markah Besar -->
+            <div class="max-w-md mx-auto bg-slate-900 border-4 border-sky-400 rounded-3xl p-5 my-4 text-white shadow-xl">
+                <p class="text-sky-300 font-bold text-sm uppercase tracking-wider mb-1">Jumlah Markah Anda</p>
+                <div class="font-title text-5xl sm:text-6xl text-amber-400 my-1">
+                    <span id="finalScore">100</span> <span class="text-2xl text-white">/ 100</span>
+                </div>
+                <p id="correctCountText" class="text-emerald-400 font-extrabold text-base mt-1">
+                    Anda menjawab 10 daripada 10 soalan dengan betul!
+                </p>
+            </div>
+
+            <!-- Ucapan Tahniah BoBoiBoy & Ochobot -->
+            <div class="max-w-xl mx-auto bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 mb-6 flex items-center gap-4 text-left">
+                <div class="text-4xl sm:text-5xl shrink-0">⚡🤖</div>
+                <p id="congratsMessage" class="text-slate-700 font-bold text-sm sm:text-base leading-relaxed">
+                    "Terbaik! Tahniah kerana berjaya menamatkan misi dengan cemerlang. Jangan lupa amalkan doa dan adab menaiki kenderaan setiap hari ya!" — BoBoiBoy & Ochobot
+                </p>
+            </div>
+
+            <!-- Butang MAIN SEMULA -->
+            <button onclick="restartGame()" class="btn-3d btn-orange text-white font-title text-2xl px-8 py-4 rounded-2xl cursor-pointer inline-flex items-center gap-3">
+                <span>🔄</span> MAIN SEMULA
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer Ringkas -->
+    <footer class="w-full max-w-4xl text-center text-sky-200/80 text-xs font-semibold mt-3">
+        Pendidikan Islam Tahun 5 • Bidang Adab (Adab Menaiki Kenderaan)
+    </footer>
+
+    <script>
+        /* =====================================================================
+           1. PENJANA KESAN BUNYI INTERAKTIF (WEB AUDIO API)
+           ===================================================================== */
+        let audioCtx = null;
+        let isMuted = false;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            isMuted = !isMuted;
+            const icon = document.getElementById('soundIcon');
+            const label = document.getElementById('soundLabel');
+            if (isMuted) {
+                icon.textContent = '🔇';
+                label.textContent = 'Bunyi: SENYAP';
+            } else {
+                icon.textContent = '🔊';
+                label.textContent = 'Bunyi: AKTIF';
+                playSound('click');
+            }
+        }
+
+        function playSound(type) {
+            if (isMuted) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } 
+                else if (type === 'correct') {
+                    // Nada ceria "Terbaik!" (C5 - E5 - G5 - C6)
+                    const notes = [523.25, 659.25, 783.99, 1046.50];
+                    notes.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                        gain.gain.setValueAtTime(0.22, now + i * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.08 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + i * 0.08);
+                        osc.stop(now + i * 0.08 + 0.26);
+                    });
+                } 
+                else if (type === 'wrong') {
+                    // Nada lembut kurang tepat
+                    const notes = [330, 261.63];
+                    notes.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.14);
+                        gain.gain.setValueAtTime(0.14, now + i * 0.14);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + i * 0.14 + 0.25);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + i * 0.14);
+                        osc.stop(now + i * 0.14 + 0.26);
+                    });
+                } 
+                else if (type === 'fanfare') {
+                    // Fanfare tamat misi
+                    const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+                    const times = [0, 0.12, 0.24, 0.38, 0.56, 0.72];
+                    notes.forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + times[i]);
+                        gain.gain.setValueAtTime(0.25, now + times[i]);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + times[i] + 0.35);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + times[i]);
+                        osc.stop(now + times[i] + 0.36);
+                    });
+                }
+            } catch (e) {
+                console.warn("Audio tidak disokong:", e);
+            }
+        }
+
+        /* =====================================================================
+           2. ILUSTRASI SVG KARTUN KHUSUS BAGI SETIAP 10 SOALAN
+           ===================================================================== */
+        function getIllustrationSVG(id) {
+            switch(id) {
+                case 1:
+                    // SOALAN 1: BoBoiBoy & keluarga di sebelah kereta menadah tangan berdoa sebelum naik
+                    return `
+                    <svg viewBox="0 0 480 300" class="w-full h-full">
+                        <!-- Latar Langit & Rumah -->
+                        <rect width="480" height="300" fill="#bae6fd"/>
+                        <rect x="20" y="70" width="150" height="145" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+                        <polygon points="10,70 95,20 180,70" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+                        <rect x="75" y="145" width="38" height="70" fill="#92400e"/>
+                        <rect x="35" y="100" width="32" height="32" fill="#7dd3fc" stroke="#0369a1" stroke-width="2"/>
+                        <!-- Jalan / Halaman -->
+                        <rect x="0" y="215" width="480" height="85" fill="#64748b"/>
+                        <rect x="0" y="215" width="480" height="12" fill="#22c55e"/>
+                        
+                        <!-- Kereta Keluarga Biru -->
+                        <g transform="translate(230, 125)">
+                            <path d="M35,45 L65,10 L175,10 L205,45 L225,50 L225,90 L15,90 L15,52 Z" fill="#0284c7" stroke="#0f172a" stroke-width="3"/>
+                            <polygon points="68,16 115,16 115,43 45,43" fill="#e0f2fe"/>
+                            <polygon points="122,16 170,16 195,43 122,43" fill="#e0f2fe"/>
+                            <!-- Roda -->
+                            <circle cx="60" cy="90" r="22" fill="#1e293b"/>
+                            <circle cx="60" cy="90" r="10" fill="#cbd5e1"/>
+                            <circle cx="180" cy="90" r="22" fill="#1e293b"/>
+                            <circle cx="180" cy="90" r="10" fill="#cbd5e1"/>
+                        </g>
+
+                        <!-- Ayah (Sebelah Kereta) -->
+                        <g transform="translate(175, 115)">
+                            <rect x="12" y="55" width="32" height="55" rx="6" fill="#10b981" stroke="#0f172a" stroke-width="2.5"/>
+                            <circle cx="28" cy="34" r="20" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5"/>
+                            <rect x="12" y="10" width="32" height="12" rx="3" fill="#1e293b"/> <!-- Songkok -->
+                            <!-- Tangan Menadah Doa -->
+                            <ellipse cx="42" cy="68" rx="10" ry="6" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+                        </g>
+
+                        <!-- BoBoiBoy Menadah Tangan Berdoa -->
+                        <g transform="translate(115, 138)">
+                            <rect x="12" y="46" width="32" height="44" rx="6" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/>
+                            <circle cx="28" cy="28" r="20" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5"/>
+                            <!-- Topi Oren BoBoiBoy -->
+                            <path d="M8,24 Q8,4 28,4 Q48,4 48,24 Z" fill="#ea580c" stroke="#0f172a" stroke-width="2.5"/>
+                            <path d="M10,23 L52,25" stroke="#0f172a" stroke-width="4"/>
+                            <!-- Mata Pejam Khusyuk & Senyum -->
+                            <path d="M21,28 Q24,25 27,28" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <path d="M32,28 Q35,25 38,28" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <path d="M24,36 Q29,41 34,36" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Tangan Menadah Doa -->
+                            <ellipse cx="42" cy="56" rx="11" ry="6" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+                        </g>
+
+                        <!-- Buih Doa -->
+                        <g transform="translate(95, 32)">
+                            <rect x="0" y="0" width="190" height="42" rx="12" fill="#ffffff" stroke="#f97316" stroke-width="3"/>
+                            <text x="95" y="18" text-anchor="middle" font-family="Fredoka" font-size="12" font-weight="700" fill="#ea580c">🤲 Bismillahirrahmanirrahim...</text>
+                            <text x="95" y="34" text-anchor="middle" font-family="Nunito" font-size="11" font-weight="800" fill="#0369a1">Subhanallazi sakhkhara lana...</text>
+                        </g>
+                    </svg>`;
+
+                case 2:
+                    // SOALAN 2: Yaya beratur dengan tertib di perhentian bas sekolah
+                    return `
+                    <svg viewBox="0 0 480 300" class="w-full h-full">
+                        <rect width="480" height="300" fill="#e0f2fe"/>
+                        <!-- Perhentian Bas (Bus Stop) -->
+                        <rect x="30" y="75" width="160" height="145" fill="#fef08a" opacity="0.5"/>
+                        <rect x="25" y="65" width="175" height="16" rx="4" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+                        <rect x="40" y="81" width="10" height="139" fill="#475569"/>
+                        <rect x="175" y="81" width="10" height="139" fill="#475569"/>
+                        <rect x="65" y="175" width="95" height="12" fill="#b45309"/>
+                        
+                        <!-- Jalan Raya -->
+                        <rect x="0" y="220" width="480" height="80" fill="#475569"/>
+                        <line x1="0" y1="260" x2="480" y2="260" stroke="#facc15" stroke-width="4" stroke-dasharray="20,15"/>
+
+                        <!-- Bas Sekolah Kuning (Kanan) -->
+                        <g transform="translate(290, 95)">
+                            <rect x="0" y="10" width="180" height="105" rx="14" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+                            <rect x="15" y="25" width="35" height="35" rx="5" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
+                            <rect x="60" y="25" width="35" height="35" rx="5" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
+                            <rect x="105" y="25" width="35" height="35" rx="5" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
+                            <rect x="150" y="25" width="22" height="75" rx="4" fill="#38bdf8" stroke="#0f172a" stroke-width="2"/>
+                            <text x="80" y="82" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#0f172a">BAS SEKOLAH</text>
+                            <circle cx="42" cy="115" r="20" fill="#1e293b"/>
+                            <circle cx="42" cy="115" r="9" fill="#94a3b8"/>
+                            <circle cx="140" cy="115" r="20" fill="#1e293b"/>
+                            <circle cx="140" cy="115" r="9" fill="#94a3b8"/>
+                        </g>
+
+                        <!-- Murid 1 (Hadapan - Beratur) -->
+                        <g transform="translate(225, 132)">
+                            <rect x="10" y="45" width="28" height="45" rx="6" fill="#3b82f6" stroke="#0f172a" stroke-width="2.5"/>
+                            <circle cx="24" cy="26" r="18" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5"/>
+                            <path d="M8,20 Q24,4 40,20" fill="#1e293b"/>
+                            <circle cx="29" cy="25" r="2.5" fill="#0f172a"/>
+                            <path d="M25,33 Q30,36 34,32" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        </g>
+
+                        <!-- Yaya (Tudung Pink - Beratur dengan Tertib & Tersenyum) -->
+                        <g transform="translate(155, 130)">
+                            <!-- Tudung Pink Labuh -->
+                            <path d="M4,28 Q4,4 26,4 Q48,4 48,28 L52,70 L0,70 Z" fill="#f472b6" stroke="#0f172a" stroke-width="2.5"/>
+                            <rect x="10" y="65" width="32" height="27" rx="4" fill="#ec4899" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Muka Yaya -->
+                            <circle cx="26" cy="29" r="16" fill="#fed7aa"/>
+                            <circle cx="22" cy="27" r="2.5" fill="#0f172a"/>
+                            <circle cx="32" cy="27" r="2.5" fill="#0f172a"/>
+                            <path d="M22,35 Q27,40 32,35" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Label Adab -->
+                        <rect x="60" y="22" width="220" height="34" rx="10" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/>
+                        <text x="170" y="44" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#db2777">✨ BERATUR DENGAN TERTIB ✨</text>
+                    </svg>`;
+
+                case 3:
+                    // SOALAN 3: Gopal membuang sampah keluar tingkap kereta
+                    return `
+                    <svg viewBox="0 0 480 300" class="w-full h-full">
+                        <!-- Latar Jalan Raya -->
+                        <rect width="480" height="190" fill="#7dd3fc"/>
+                        <rect x="0" y="180" width="480" height="25" fill="#4ade80"/>
+                        <rect x="0" y="205" width="480" height="95" fill="#334155"/>
+                        <line x1="0" y1="252" x2="480" y2="252" stroke="#facc15" stroke-width="5" stroke-dasharray="30,20"/>
+
+                        <!-- Kereta Hijau Bergerak -->
+                        <g transform="translate(155, 95)">
+                            <!-- Kesan Angin Laju -->
+                            <line x1="-45" y1="60" x2="-10" y2="60" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="-60" y1="85" x2="-15" y2="85" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+
+                            <path d="M40,55 L75,10 L215,10 L250,55 L280,62 L280,115 L15,115 L15,65 Z" fill="#16a34a" stroke="#0f172a" stroke-width="3"/>
+                            <!-- Tingkap Terbuka -->
+                            <polygon points="80,18 145,18 145,55 52,55" fill="#bae6fd" stroke="#0f172a" stroke-width="2"/>
+                            <polygon points="155,18 210,18 238,55 155,55" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
+                            
+                            <!-- Gopal Di Tingkap (Baju Hijau Gelap / Kulit Sawo Matang) -->
+                            <g transform="translate(88, 22)">
+                                <circle cx="26" cy="18" r="16" fill="#a16207" stroke="#0f172a" stroke-width="2"/>
+                                <path d="M12,10 Q26,0 40,10" fill="#0f172a"/>
+                                <circle cx="21" cy="17" r="2.2" fill="#0f172a"/>
+                                <circle cx="31" cy="17" r="2.2" fill="#0f172a"/>
+                                <ellipse cx="26" cy="25" rx="5" ry="3" fill="#7f1d1d"/>
+                                <!-- Tangan Gopal Keluar Tingkap -->
+                                <path d="M12,32 L-18,38" stroke="#a16207" stroke-width="8" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Roda -->
+                            <circle cx="70" cy="115" r="25" fill="#0f172a"/>
+                            <circle cx="70" cy="115" r="11" fill="#cbd5e1"/>
+                            <circle cx="220" cy="115" r="25" fill="#0f172a"/>
+                            <circle cx="220" cy="115" r="11" fill="#cbd5e1"/>
+                        </g>
+
+                        <!-- Sampah Terbang Ke Jalan Raya -->
+                        <g transform="translate(80, 155)">
+                            <!-- Tin Kemik -->
+                            <rect x="20" y="10" width="18" height="24" rx="3" transform="rotate(-25 20 10)" fill="#ef4444" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Plastik Makanan -->
+                            <polygon points="0,45 25,38 30,60 5,62" fill="#facc15" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Tanda Larangan / Amaran -->
+                            <circle cx="25" cy="-25" r="18" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+                            <text x="25" y="-19" text-anchor="middle" font-family="Fredoka" font-size="18" font-weight="700" fill="#dc2626">✖</text>
+                        </g>
+                    </svg>`;
+
+                case 4:
+                    // SOALAN 4: Ying duduk sopan di dalam kereta membaca doa
+                    return `
+                    <svg viewBox="0 0 480 300" class="w-full h-full">
+                        <!-- Latar Dalam Kereta (Interior) -->
+                        <rect width="480" height="300" fill="#334155"/>
+                        <!-- Tingkap Kereta Nampak Pemandangan Luar -->
+                        <rect x="35" y="25" width="410" height="145" rx="18" fill="#bae6fd" stroke="#0f172a" stroke-width="4"/>
+                        <path d="M35,140 Q150,110 260,140 T445,130 L445,170 L35,170 Z" fill="#4ade80"/>
+                        
+                        <!-- Kerusi Kereta -->
+                        <rect x="155" y="95" width="170" height="185" rx="22" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+                        <rect x="195" y="65" width="90" height="40" rx="14" fill="#475569" stroke="#0f172a" stroke-width="3"/>
+
+                        <!-- Watak Ying (Tocang Dua & Cermin Mata Biru) -->
+                        <g transform="translate(185, 85)">
+                            <!-- Tocang Dua Kiri & Kanan -->
+                            <circle cx="12" cy="35" r="16" fill="#0f172a"/>
+                            <circle cx="98" cy="35" r="16" fill="#0f172a"/>
+                            <circle cx="22" cy="32" r="5" fill="#facc15"/>
+                            <circle cx="88" cy="32" r="5" fill="#facc15"/>
+
+                            <!-- Badan Baju Kuning-Biru Ying -->
+                            <rect x="25" y="75" width="60" height="75" rx="12" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+                            <path d="M40,75 L70,75 L65,115 L45,115 Z" fill="#0284c7"/>
+
+                            <!-- Kepala -->
+                            <circle cx="55" cy="46" r="28" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/>
+                            <path d="M27,42 Q55,15 83,42" fill="#0f172a"/>
+                            
+                            <!-- Cermin Mata Bulat Ying -->
+                            <circle cx="44" cy="48" r="9" fill="#ffffff" fill-opacity="0.6" stroke="#0284c7" stroke-width="2.5"/>
+                            <circle cx="66" cy="48" r="9" fill="#ffffff" fill-opacity="0.6" stroke="#0284c7" stroke-width="2.5"/>
+                            <line x1="53" y1="48" x2="57" y2="48" stroke="#0284c7" stroke-width="2.5"/>
+                            <circle cx="44" cy="48" r="2.5" fill="#0f172a"/>
+                            <circle cx="66" cy="48" r="2.5" fill="#0f172a"/>
+
+                            <!-- Senyuman -->
+                            <path d="M47,61 Q55,67 63,61" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+
+                            <!-- Tangan Menadah Doa -->
+                            <ellipse cx="44" cy="105" rx="12" ry="7" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+                            <ellipse cx="66" cy="105" rx="12" ry="7" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+                        </g>
+
+                        <!-- Buih Hati / Perlindungan Allah -->
+                        <g transform="translate(295, 35)">
+                            <rect x="0" y="0" width="140" height="52" rx="12" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+                            <text x="70" y="22" text-anchor="middle" font-family="Fredoka" font-size="12" font-weight="700" fill="#0369a1">🤲 Ya Allah,</text>
+                            <text x="70" y="40" text-anchor="middle" font-family="Fredoka" font-size="12" font-weight="700" fill="#16a34a">Lindungilah kami!</text>
+                        </g>
+                    </svg>`;
+
+                case 5:
+                    // SOALAN 5: Fang mengganggu pemandu ketika kereta bergerak
+                    return `
+                    <svg viewBox="0 0 480 300" class="w-full h-full">
+                        <!-- Latar Dalam Kereta -->
+                        <rect width="480" height="300" fill="#1e293b"/>
+                        <!-- Cermin Hadapan (Windshield) Nampak Jalan Raya -->
+                        <polygon points="40,20 440,20 415,155 65,155" fill="#7dd3fc" stroke="#0f172a" stroke-width="4"/>
+                        <polygon points="150,155 330,155 280,95 200,95" fill="#475569"/>
+                        <line x1="240" y1="95" x2="240" y2="155" stroke="#facc15" stroke-width="4" stroke-dasharray="10,8"/>
+
+                        <!-- Stereng & Papan Pemuka -->
+                        <rect x="40" y="155" width="400" height="145" fill="#334155"/>
+                        <circle cx="145" cy="185" r="35" fill="none" stroke="#0f172a" stroke-width="8"/>
+
+                        <!-- Pemandu Terkejut (Kiri) -->
+                        <g transform="translate(105, 95)">
+                            <rect x="12" y="55" width="56" height="65" rx="10" fill="#0284c7" stroke="#0f172a" stroke-width="2.5"/>
+                            <circle cx="40" cy="34" r="24" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5"/>
+                            <path d="M16,28 Q40,8 64,28" fill="#1e293b"/>
+                            <!-- Mata Terkejut Besar -->
+                            <circle cx="32" cy="32" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                            <circle cx="32" cy="32" r="2" fill="#0f172a"/>
+                            <circle cx="48" cy="32" r="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                            <circle cx="48" cy="32" r="2" fill="#0f172a"/>
+                            <ellipse cx="40" cy="45" rx="6" ry="7" fill="#ef4444"/>
+                            <!-- Garis Terkejut -->
+                            <line x1="5" y1="15" x2="15" y2="22" stroke="#ef4444" stroke-width="3"/>
+                            <line x1="2" y1="32" x2="12" y2="32" stroke="#ef4444" stroke-width="3"/>
+                        </g>
+
+                        <!-- Fang (Rambut Ungu Cacak & Cermin Mata) Menjerit & Pegang Bahu Pemandu -->
+                        <g transform="translate(235, 100)">
+                            <rect x="25" y="55" width="55" height="70" rx="10" fill="#4f46e5" stroke="#0f172a" stroke-width="2.5"/>
+                            <circle cx="52" cy="36" r="23" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5"/>
+                            <!-- Rambut Ungu Cacak Fang -->
+                            <polygon points="26,30 22,5 40,18 52,2 64,18 82,5 78,30" fill="#7e22ce" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Cermin Mata Fang -->
+                            <rect x="34" y="30" width="15" height="9" rx="2" fill="#312e81"/>
+                            <rect x="55" y="30" width="15" height="9" rx="2" fill="#312e81"/>
+                            <!-- Mulut Menjerit -->
+                            <ellipse cx="52" cy="47" rx="8" ry="6" fill="#dc2626"/>
+                            <!-- Lengan Fang Pegang Bahu Pemandu -->
+                            <path d="M25,65 L-55,55" stroke="#4f46e5" stroke-width="12" stroke-linecap="round"/>
+                            <circle cx="-58" cy="55" r="8" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+                        </g>
+
+                        <!-- Buih Jeritan Fang -->
+                        <g transform="translate(290, 32)">
+                            <polygon points="10,10 155,5 150,48 25,52 5,65 18,45" fill="#fef08a" stroke="#ef4444" stroke-width="3"/>
+                            <text x="82" y="34" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#dc2626">WAAAH! LAJU LAGI!</text>
+                        </g>
+                    </svg>`;
+
+                case 6:
+                    // SOALAN 6: BoBoiBoy, Yaya dan Ying mengutip sampah & menjaga kebersihan bas
+                    return `
+                    <svg viewBox="0 0 480 300" class="w-full h-full">
+                        <!-- Latar Dalam Bas Sekolah -->
+                        <rect width="480" height="300" fill="#fef3c7"/>
+                        <rect x="20" y="20" width="440" height="120" rx="14" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+                        <!-- Kerusi Bas -->
+                        <rect x="45" y="120" width="110" height="110" rx="12" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/>
+                        <rect x="325" y="120" width="110" height="110" rx="12" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/>
+                        <!-- Lantai Bas Bersih -->
+                        <rect x="0" y="220" width="480" height="80" fill="#94a3b8"/>
+
+                        <!-- Tong Sampah Kecil di Tengah -->
+                        <g transform="translate(215, 175)">
+                            <polygon points="5,10 45,10 40,65 10,65" fill="#16a34a" stroke="#0f172a" stroke-width="2.5"/>
+                            <rect x="2" y="4" width="46" height="8" rx="3" fill="#15803d" stroke="#0f172a" stroke-width="2"/>
+                            <text x="25" y="42" text-anchor="middle" font-size="16">♻️</text>
+                        </g>
+
+                        <!-- BoBoiBoy (Kiri) Masukkan Sampah Ke Dalam Tong -->
+                        <g transform="translate(130, 115)">
+                            <rect x="12" y="48" width="34" height="52" rx="6" fill="#f97316" stroke="#0f172a" stroke-width="2.5"/>
+                            <circle cx="29" cy="28" r="20" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5"/>
+                            <path d="M9,24 Q9,4 29,4 Q49,4 49,24 Z" fill="#ea580c" stroke="#0f172a" stroke-width="2.5"/>
+                            <path d="M12,23 L52,25" stroke="#0f172a" stroke-width="4"/>
+                            <circle cx="25" cy="27" r="2.2" fill="#0f172a"/>
+                            <circle cx="35" cy="27" r="2.2" fill="#0f172a"/>
+                            <path d="M24,35 Q30,40 35,35" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Tangan Pegang Kertas Masuk Tong -->
+                            <path d="M46,58 L82,66" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
+                            <circle cx="86" cy="66" r="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Yaya (Kanan) Senyum & Lap Kerusi -->
+                        <g transform="translate(285, 115)">
+                            <path d="M6,28 Q6,4 28,4 Q50,4 50,28 L54,72 L2,72 Z" fill="#f472b6" stroke="#0f172a" stroke-width="2.5"/>
+                            <rect x="12" y="68" width="32" height="32" rx="4" fill="#ec4899" stroke="#0f172a" stroke-width="2"/>
+                            <circle cx="28" cy="29" r="16" fill="#fed7aa"/>
+                            <circle cx="23" cy="27" r="2.2" fill="#0f172a"/>
+                            <circle cx="33" cy="27" r="2.2" fill="#0f172a"/>
+                            <path d="M23,35 Q28,40 33,35" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        </g>
+
+                        <!-- Kilauan Kebersihan -->
+                        <text x="110" y="85" font-size="24">✨</text>
+                        <text x="350" y="85" font-size="24">✨</text>
+                    </svg>`;
+
+                case 7:
+                    // SOALAN 7: BoBoiBoy & Ochobot melihat skrin hologram doa menaiki kenderaan
+                    return `
+                    <svg viewBox="0 0 480 300" class="w-full h-full">
+                        <!-- Latar Markas / Teknologi -->
+                        <rect width="480" height="300" fill="#0f172a"/>
+                        <circle cx="240" cy="150" r="140" fill="#1e3a8a" opacity="0.5"/>
+
+                        <!-- Skrin Hologram Biru Bercahaya di Tengah-Kanan -->
+                        <g transform="translate(175, 35)">
+                            <rect x="0" y="0" width="275" height="155" rx="16" fill="#0284c7" fill-opacity="0.35" stroke="#38bdf8" stroke-width="3.5"/>
+                            <text x="137" y="32" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#7dd3fc">📡 DOA MENAIKI KENDERAAN</text>
+                            <line x1="20" y1="44" x2="255" y2="44" stroke="#38bdf8" stroke-width="1.5"/>
+                            
+                            <!-- Teks Doa -->
+                            <text x="137" y="74" text-anchor="middle" font-family="Fredoka" font-size="17" font-weight="700" fill="#facc15">"Subhanallazi sakhkhara</text>
+                            <text x="137" y="98" text-anchor="middle" font-family="Fredoka" font-size="17" font-weight="700" fill="#facc15">lana haza wa ma kunna</text>
+                            <text x="137" y="122" text-anchor="middle" font-family="Fredoka" font-size="17" font-weight="700" fill="#facc15">lahu muqrinin..."</text>
+                        </g>
+
+                        <!-- Pancaran Hologram dari Ochobot -->
+                        <polygon points="135,195 175,55 175,180" fill="#38bdf8" opacity="0.25"/>
+
+                        <!-- Ochobot (Bawah Kiri) -->
+                        <g transform="translate(75, 165)">
+                            <circle cx="42" cy="42" r="34" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+                            <path d="M16,20 Q42,6 68,20" fill="none" stroke="#facc15" stroke-width="7"/>
+                            <rect x="18" y="28" width="48" height="24" rx="10" fill="#0f172a"/>
+                            <circle cx="32" cy="40" r="5" fill="#38bdf8"/>
+                            <circle cx="52" cy="40" r="5" fill="#38bdf8"/>
+                        </g>
+
+                        <!-- BoBoiBoy Melihat & Membaca Hologram -->
+                        <g transform="translate(20, 115)">
+                            <rect x="12" y="55" width="42" height="65" rx="8" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+                            <circle cx="33" cy="32" r="24" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/>
+                            <path d="M9,28 Q9,4 33,4 Q57,4 57,28 Z" fill="#ea580c" stroke="#0f172a" stroke-width="3"/>
+                            <path d="M12,27 L60,29" stroke="#0f172a" stroke-width="4.5"/>
+                            <circle cx="38" cy="31" r="3" fill="#0f172a"/>
+                            <path d="M30,42 Q37,47 43,41" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                        </g>
+                    </svg>`;
+
+                case 8:
+                    // SOALAN 8: Yaya memberikan tempat duduk kepada seorang nenek/warga emas di dalam bas
+                    return `
+                    <svg viewBox="0 0 480 300" class="w-full h-full">
+                        <!-- Latar Dalam Bas -->
+                        <rect width="480" height="300" fill="#e0f2fe"/>
+                        <rect x="25" y="25" width="430" height="125" rx="14" fill="#bae6fd" stroke="#0284c7" stroke-width="3"/>
+                        <rect x="0" y="235" width="480" height="65" fill="#64748b"/>
+
+                        <!-- Tempat Duduk Bas (Kanan) -->
+                        <rect x="285" y="135" width="95" height="100" rx="12" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+
+                        <!-- Warga Emas / Nenek Bertongkat -->
+                        <g transform="translate(225, 110)">
+                            <rect x="15" y="55" width="38" height="65" rx="10" fill="#a855f7" stroke="#0f172a" stroke-width="2.5"/>
+                            <circle cx="34" cy="32" r="20" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5"/>
+                            <!-- Sanggul Rambut Putih Nenek -->
+                            <circle cx="16" cy="22" r="10" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+                            <path d="M16,26 Q34,10 52,26" fill="#e2e8f0"/>
+                            <circle cx="38" cy="31" r="2.2" fill="#0f172a"/>
+                            <path d="M32,40 Q38,45 43,40" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Tongkat -->
+                            <path d="M12,75 L12,125 M6,75 Q12,68 18,75" fill="none" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Yaya Berdiri & Mempersilakan Duduk dengan Sopan -->
+                        <g transform="translate(115, 105)">
+                            <path d="M6,30 Q6,4 30,4 Q54,4 54,30 L58,82 L2,82 Z" fill="#f472b6" stroke="#0f172a" stroke-width="2.5"/>
+                            <rect x="12" y="78" width="36" height="48" rx="5" fill="#ec4899" stroke="#0f172a" stroke-width="2.5"/>
+                            <circle cx="30" cy="31" r="18" fill="#fed7aa"/>
+                            <circle cx="26" cy="29" r="2.5" fill="#0f172a"/>
+                            <circle cx="36" cy="29" r="2.5" fill="#0f172a"/>
+                            <path d="M25,38 Q31,44 37,38" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Tangan Mempersilakan ke Arah Kerusi -->
+                            <path d="M52,62 L92,55" stroke="#f472b6" stroke-width="10" stroke-linecap="round"/>
+                            <circle cx="96" cy="54" r="7" fill="#fed7aa" stroke="#0f172a" stroke-width="2"/>
+                        </g>
+
+                        <!-- Buih Dialog Yaya -->
+                        <g transform="translate(45, 32)">
+                            <rect x="0" y="0" width="185" height="42" rx="12" fill="#ffffff" stroke="#ec4899" stroke-width="2.5"/>
+                            <text x="92" y="26" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#db2777">"Silakan duduk, nek 😊"</text>
+                        </g>
+                    </svg>`;
+
+                case 9:
+                    // SOALAN 9: BoBoiBoy & Gopal duduk kemas memakai tali pinggang keledar di dalam kereta
+                    return `
+                    <svg viewBox="0 0 480 300" class="w-full h-full">
+                        <!-- Latar Dalam Kereta -->
+                        <rect width="480" height="300" fill="#1e293b"/>
+                        <rect x="35" y="25" width="410" height="130" rx="16" fill="#7dd3fc" stroke="#0f172a" stroke-width="4"/>
+                        
+                        <!-- Kerusi Belakang Kereta -->
+                        <rect x="55" y="105" width="370" height="175" rx="22" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+
+                        <!-- BoBoiBoy (Kiri) Pakai Tali Pinggang Keledar -->
+                        <g transform="translate(105, 95)">
+                            <rect x="18" y="65" width="54" height="75" rx="10" fill="#f97316" stroke="#0f172a" stroke-width="3"/>
+                            <circle cx="45" cy="36" r="24" fill="#fed7aa" stroke="#0f172a" stroke-width="3"/>
+                            <path d="M21,32 Q21,8 45,8 Q69,8 69,32 Z" fill="#ea580c" stroke="#0f172a" stroke-width="3"/>
+                            <path d="M23,31 L69,31" stroke="#0f172a" stroke-width="4.5"/>
+                            <circle cx="38" cy="36" r="2.5" fill="#0f172a"/>
+                            <circle cx="52" cy="36" r="2.5" fill="#0f172a"/>
+                            <path d="M38,46 Q45,52 52,46" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                            <!-- Tali Pinggang Keledar (Seatbelt) -->
+                            <line x1="20" y1="68" x2="70" y2="132" stroke="#0f172a" stroke-width="9"/>
+                            <line x1="18" y1="125" x2="72" y2="125" stroke="#0f172a" stroke-width="8"/>
+                            <rect x="62" y="119" width="14" height="12" rx="2" fill="#ef4444" stroke="#facc15" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Gopal (Kanan) Pakai Tali Pinggang Keledar -->
+                        <g transform="translate(275, 95)">
+                            <rect x="16" y="65" width="60" height="75" rx="12" fill="#16a34a" stroke="#0f172a" stroke-width="3"/>
+                            <circle cx="46" cy="36" r="24" fill="#a16207" stroke="#0f172a" stroke-width="3"/>
+                            <path d="M24,25 Q46,8 68,25" fill="#0f172a"/>
+                            <circle cx="39" cy="36" r="2.5" fill="#0f172a"/>
+                            <circle cx="53" cy="36" r="2.5" fill="#0f172a"/>
+                            <path d="M39,46 Q46,52 53,46" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+                            <!-- Tali Pinggang Keledar (Seatbelt) -->
+                            <line x1="72" y1="68" x2="20" y2="132" stroke="#0f172a" stroke-width="9"/>
+                            <line x1="18" y1="125" x2="74" y2="125" stroke="#0f172a" stroke-width="8"/>
+                            <rect x="14" y="119" width="14" height="12" rx="2" fill="#ef4444" stroke="#facc15" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Lencana Keselamatan -->
+                        <rect x="130" y="36" width="220" height="34" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+                        <text x="240" y="58" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#15803d">🔒 KLIK! SELAMAT BERTALI PINGGANG</text>
+                    </svg>`;
+
+                case 10:
+                    // SOALAN 10: Bas berhenti sepenuhnya di pagar sekolah, Ying turun dengan berhati-hati
+                    return `
+                    <svg viewBox="0 0 480 300" class="w-full h-full">
+                        <!-- Latar Sekolah -->
+                        <rect width="480" height="300" fill="#bae6fd"/>
+                        <rect x="25" y="45" width="175" height="175" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+                        <polygon points="15,45 112,10 210,45" fill="#dc2626"/>
+                        <rect x="65" y="65" width="95" height="26" rx="4" fill="#0284c7"/>
+                        <text x="112" y="83" text-anchor="middle" font-family="Fredoka" font-size="12" font-weight="700" fill="#ffffff">SEKOLAH</text>
+                        
+                        <!-- Jalan & Laluan Pejalan Kaki -->
+                        <rect x="0" y="220" width="480" height="80" fill="#475569"/>
+                        <rect x="0" y="210" width="240" height="22" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+
+                        <!-- Bas Sekolah Berhenti Sepenuhnya -->
+                        <g transform="translate(250, 85)">
+                            <rect x="0" y="10" width="215" height="125" rx="14" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+                            <!-- Pintu Bas Terbuka -->
+                            <rect x="20" y="35" width="42" height="98" rx="4" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>
+                            <rect x="75" y="30" width="55" height="42" rx="6" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
+                            <rect x="142" y="30" width="55" height="42" rx="6" fill="#e0f2fe" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Roda Berhenti -->
+                            <circle cx="85" cy="135" r="22" fill="#0f172a"/>
+                            <circle cx="85" cy="135" r="10" fill="#94a3b8"/>
+                            <circle cx="175" cy="135" r="22" fill="#0f172a"/>
+                            <circle cx="175" cy="135" r="10" fill="#94a3b8"/>
+                        </g>
+
+                        <!-- Ying Turun Dari Tangga Bas Dengan Berhati-hati -->
+                        <g transform="translate(215, 138)">
+                            <circle cx="10" cy="22" r="10" fill="#0f172a"/>
+                            <circle cx="48" cy="22" r="10" fill="#0f172a"/>
+                            <rect x="14" y="45" width="30" height="42" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="2.5"/>
+                            <circle cx="29" cy="26" r="17" fill="#fed7aa" stroke="#0f172a" stroke-width="2.5"/>
+                            <path d="M12,22 Q29,6 46,22" fill="#0f172a"/>
+                            <circle cx="23" cy="26" r="5" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+                            <circle cx="35" cy="26" r="5" fill="#ffffff" stroke="#0284c7" stroke-width="2"/>
+                            <path d="M24,35 Q29,39 34,35" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <!-- Langkah Kaki Berhati-hati -->
+                            <line x1="22" y1="87" x2="14" y2="104" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                            <line x1="36" y1="87" x2="42" y2="100" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Ucapan Syukur -->
+                        <rect x="115" y="18" width="230" height="36" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>
+                        <text x="230" y="41" text-anchor="middle" font-family="Fredoka" font-size="14" font-weight="700" fill="#15803d">🤲 Alhamdulillah, selamat tiba!</text>
+                    </svg>`;
+            }
+        }
+
+        /* =====================================================================
+           3. PANGKALAN DATA 10 SOALAN KUIZ BERGAMBAR
+           ===================================================================== */
+        const quizData = [
+            {
+                id: 1,
+                location: "Hadapan Rumah • Sebelum Bertolak",
+                question: "Apakah yang sepatutnya dilakukan sebelum menaiki kenderaan?",
+                options: [
+                    "Terus masuk tanpa membaca apa-apa",
+                    "Membaca doa menaiki kenderaan",
+                    "Bermain dengan telefon",
+                    "Berebut untuk duduk"
+                ],
+                correctIndex: 1, // B
+                explanation: "Kita hendaklah memulakan perjalanan dengan membaca Bismillah dan doa menaiki kenderaan agar perjalanan diberkati dan dilindungi Allah SWT."
+            },
+            {
+                id: 2,
+                location: "Perhentian Bas Sekolah",
+                question: "Apakah adab yang ditunjukkan oleh Yaya?",
+                options: [
+                    "Berebut-rebut",
+                    "Menolak penumpang lain",
+                    "Beratur dengan tertib",
+                    "Menjerit kepada orang lain"
+                ],
+                correctIndex: 2, // C
+                explanation: "Beratur dengan tertib semasa menaiki kenderaan awam dapat mengelakkan kemalangan dan menunjukkan akhlak mulia seorang Muslim."
+            },
+            {
+                id: 3,
+                location: "Jalan Raya • Dalam Perjalanan",
+                question: "Adakah perbuatan Gopal membuang sampah melalui tingkap kereta itu betul?",
+                options: [
+                    "Ya, kerana sampah itu kecil",
+                    "Ya, kerana kereta sedang bergerak",
+                    "Tidak, kerana mencemarkan alam sekitar",
+                    "Ya, kerana bukan keretanya"
+                ],
+                correctIndex: 2, // C
+                explanation: "Membuang sampah dari kenderaan mencemarkan alam sekitar serta boleh membahayakan pengguna jalan raya yang lain."
+            },
+            {
+                id: 4,
+                location: "Di Dalam Kereta",
+                question: "Apakah tujuan membaca doa menaiki kenderaan?",
+                options: [
+                    "Meminta perlindungan dan keselamatan daripada Allah SWT",
+                    "Menunjukkan kepandaian",
+                    "Menghiburkan penumpang",
+                    "Mempercepatkan perjalanan"
+                ],
+                correctIndex: 0, // A
+                explanation: "Membaca doa menaiki kenderaan adalah tanda bersyukur atas nikmat kenderaan serta memohon perlindungan Allah SWT sepanjang perjalanan."
+            },
+            {
+                id: 5,
+                location: "Jalan Raya • Kenderaan Sedang Bergerak",
+                question: "Mengapakah perbuatan Fang mengganggu pemandu itu tidak baik?",
+                options: [
+                    "Menjadikan perjalanan lebih cepat",
+                    "Boleh mengganggu tumpuan pemandu",
+                    "Membantu pemandu",
+                    "Menjadikan suasana ceria"
+                ],
+                correctIndex: 1, // B
+                explanation: "Mengganggu pemandu ketika kenderaan sedang bergerak amat berbahaya kerana boleh menghilangkan fokus dan menyebabkan kemalangan jalan raya."
+            },
+            {
+                id: 6,
+                location: "Di Dalam Bas Sekolah",
+                question: "Apakah adab yang diamalkan oleh BoBoiBoy dan rakan-rakannya?",
+                options: [
+                    "Menjaga kebersihan kenderaan",
+                    "Merosakkan tempat duduk",
+                    "Meninggalkan sampah",
+                    "Menconteng dinding bas"
+                ],
+                correctIndex: 0, // A
+                explanation: "Menjaga kebersihan kenderaan dan harta benda awam adalah tanggungjawab bersama dan sangat dituntut dalam Islam."
+            },
+            {
+                id: 7,
+                location: "Skrin Hologram Ochobot",
+                question: "Apakah lafaz permulaan doa menaiki kenderaan?",
+                options: [
+                    "Alhamdulillah",
+                    "Subhanallazi sakhkhara lana haza",
+                    "Astaghfirullah",
+                    "Bismillahirrahmanirrahim"
+                ],
+                correctIndex: 1, // B
+                explanation: "Doa menaiki kenderaan dimulakan dengan lafaz 'Subhanallazi sakhkhara lana haza wa ma kunna lahu muqrinin...' yang bermaksud Maha Suci Allah yang telah memudahkan kenderaan ini untuk kami."
+            },
+            {
+                id: 8,
+                location: "Di Dalam Bas Awam",
+                question: "Apakah nilai murni yang ditunjukkan oleh Yaya kepada warga emas tersebut?",
+                options: [
+                    "Mementingkan diri",
+                    "Sombong",
+                    "Hormat dan prihatin",
+                    "Tidak bertanggungjawab"
+                ],
+                correctIndex: 2, // C
+                explanation: "Memberi keutamaan tempat duduk kepada warga emas, orang kurang upaya (OKU), dan ibu mengandung adalah amalan mulia yang menunjukkan rasa hormat dan prihatin."
+            },
+            {
+                id: 9,
+                location: "Tempat Duduk Belakang Kereta",
+                question: "Mengapakah BoBoiBoy dan Gopal memakai tali pinggang keledar di dalam kereta?",
+                options: [
+                    "Supaya dapat tidur dengan lena",
+                    "Untuk menjaga keselamatan diri sekiranya berlaku kecemasan",
+                    "Supaya nampak seperti pelumba kereta",
+                    "Kerana dipaksa oleh Ochobot"
+                ],
+                correctIndex: 1, // B
+                explanation: "Memakai tali pinggang keledar dan mematuhi peraturan keselamatan kenderaan dapat melindungi diri daripada kecederaan serius jika berlaku kecemasan."
+            },
+            {
+                id: 10,
+                location: "Hadapan Pagar Sekolah",
+                question: "Apakah yang perlu dilakukan apabila hendak turun daripada kenderaan?",
+                options: [
+                    "Melompat keluar sebelum kenderaan berhenti",
+                    "Berlari melintas jalan tanpa melihat kiri dan kanan",
+                    "Pastikan kenderaan berhenti sepenuhnya dan turun dengan berhati-hati",
+                    "Menolak rakan di hadapan supaya cepat turun"
+                ],
+                correctIndex: 2, // C
+                explanation: "Kita hendaklah memastikan kenderaan telah berhenti sepenuhnya, turun dengan tertib dan berhati-hati, serta mengucap syukur kerana selamat tiba ke destinasi."
+            }
+        ];
+
+        /* =====================================================================
+           4. LOGIK & PENGURUSAN ALIRAN PERMAINAN
+           ===================================================================== */
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        const letters = ['A', 'B', 'C', 'D'];
+
+        function startGame() {
+            playSound('click');
+            currentQuestionIndex = 0;
+            score = 0;
+            hasAnswered = false;
+
+            document.getElementById('startScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+            document.getElementById('quizScreen').classList.add('animate-pop');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            hasAnswered = false;
+            const q = quizData[currentQuestionIndex];
+
+            // Kemas kini penunjuk kemajuan & skor
+            document.getElementById('questionCounter').textContent = `Soalan ${currentQuestionIndex + 1}/10`;
+            document.getElementById('scoreDisplay').textContent = `${score} Markah`;
+            const progressPercent = ((currentQuestionIndex + 1) / quizData.length) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+            // Muatkan ilustrasi situasi SVG
+            document.getElementById('sceneContainer').innerHTML = getIllustrationSVG(q.id);
+
+            // Muatkan lokasi & teks soalan
+            document.getElementById('locationBadge').textContent = `📍 ${q.location}`;
+            document.getElementById('questionText').textContent = q.question;
+
+            // Sembunyikan kotak maklum balas
+            const feedbackBox = document.getElementById('feedbackBox');
+            feedbackBox.classList.add('hidden');
+
+            // Jana 4 butang pilihan jawapan
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full text-left p-3 sm:p-3.5 rounded-2xl flex items-center gap-3 cursor-pointer font-bold text-base sm:text-lg text-slate-800';
+                btn.id = `optBtn-${idx}`;
+                btn.onclick = () => selectAnswer(idx);
+
+                btn.innerHTML = `
+                    <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-500 text-white font-title text-lg sm:text-xl flex items-center justify-center shrink-0 shadow-sm">
+                        ${letters[idx]}
+                    </span>
+                    <span class="leading-snug">${optionText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(selectedIdx) {
+            if (hasAnswered) return; // Murid hanya boleh memilih satu jawapan
+            hasAnswered = true;
+
+            const q = quizData[currentQuestionIndex];
+            const isCorrect = selectedIdx === q.correctIndex;
+
+            // Kunci semua butang pilihan & gayakan jawapan betul/salah
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`optBtn-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('cursor-pointer');
+
+                if (idx === q.correctIndex) {
+                    btn.classList.add('option-correct');
+                    btn.querySelector('span:first-child').classList.replace('bg-orange-500', 'bg-emerald-600');
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.add('option-wrong');
+                    btn.querySelector('span:first-child').classList.replace('bg-orange-500', 'bg-rose-600');
+                } else {
+                    btn.classList.add('option-dimmed');
+                }
+            });
+
+            // Kemas kini skor & maklum balas
+            const feedbackBox = document.getElementById('feedbackBox');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackExplanation = document.getElementById('feedbackExplanation');
+            const feedbackAvatar = document.getElementById('feedbackAvatar');
+            const nextBtnText = document.getElementById('nextBtnText');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-900', 'bg-rose-50', 'border-rose-400', 'text-rose-900');
+
+            if (isCorrect) {
+                score += 10;
+                document.getElementById('scoreDisplay').textContent = `${score} Markah`;
+                playSound('correct');
+
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-900');
+                feedbackAvatar.textContent = '⚡';
+                feedbackTitle.innerHTML = `TERBAIK! JAWAPAN BETUL (+10 MARKAH) 🎉`;
+                feedbackTitle.className = 'font-title text-xl sm:text-2xl mb-1 text-emerald-700';
+            } else {
+                playSound('wrong');
+
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-400', 'text-rose-900');
+                feedbackAvatar.textContent = '🤖';
+                feedbackTitle.innerHTML = `KURANG TEPAT! Jawapan Sebenar: ${letters[q.correctIndex]}`;
+                feedbackTitle.className = 'font-title text-xl sm:text-2xl mb-1 text-rose-700';
+            }
+
+            feedbackExplanation.textContent = q.explanation;
+
+            // Tukar teks butang jika soalan terakhir
+            if (currentQuestionIndex === quizData.length - 1) {
+                nextBtnText.textContent = 'LIHAT KEPUTUSAN MISI';
+            } else {
+                nextBtnText.textContent = 'SOALAN SETERUSNYA';
+            }
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            playSound('fanfare');
+            document.getElementById('quizScreen').classList.add('hidden');
+            const resultScreen = document.getElementById('resultScreen');
+            resultScreen.classList.remove('hidden');
+
+            const correctAnswers = score / 10;
+            document.getElementById('finalScore').textContent = score;
+            document.getElementById('correctCountText').textContent = `Anda menjawab ${correctAnswers} daripada 10 soalan dengan betul!`;
+
+            const rankTitle = document.getElementById('rankTitle');
+            const starsContainer = document.getElementById('starsContainer');
+            const congratsMessage = document.getElementById('congratsMessage');
+
+            if (score >= 80) {
+                rankTitle.textContent = 'ADIWIRA BERADAB TERBAIK!';
+                starsContainer.innerHTML = '<span>⭐</span><span>⭐</span><span>⭐</span>';
+                congratsMessage.textContent = '"Terbaik! Tahniah kerana berjaya menamatkan misi dengan cemerlang. Teruskan mengamalkan doa dan adab menaiki kenderaan dalam kehidupan seharian!" — BoBoiBoy & Ochobot';
+            } else if (score >= 50) {
+                rankTitle.textContent = 'PENJAGA ADAB HEBAT!';
+                starsContainer.innerHTML = '<span>⭐</span><span>⭐</span><span class="opacity-30">⭐</span>';
+                congratsMessage.textContent = '"Syabas! Usaha yang bagus dalam misi kali ini. Cuba lagi untuk mencapai skor penuh 100 markah!" — BoBoiBoy & Ochobot';
+            } else {
+                rankTitle.textContent = 'PELATIH MUDA TEMPUR-A!';
+                starsContainer.innerHTML = '<span>⭐</span><span class="opacity-30">⭐</span><span class="opacity-30">⭐</span>';
+                congratsMessage.textContent = '"Jangan putus asa! Baca semula penerangan adab menaiki kenderaan dan tekan Main Semula untuk menjadi Adiwira Beradab!" — Ochobot';
+            }
+        }
+
+        function restartGame() {
+            startGame();
+        }
+    </script>
+</body>
+</html>
